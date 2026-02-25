@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everyone 1 – Unit 1: Hi! How Are You? 🌟</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800;900&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --sun:#FFD93D;--orange:#FF6B35;--pink:#FF6B9D;--blue:#3498DB;--green:#2ECC71;
+  --purple:#9B59B6;--red:#E74C3C;--teal:#1ABC9C;--bg:#FFF8F0;
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:#333;padding-top:56px;}
+
+/* ── FLOATING STARS BG ── */
+body::before{content:'⭐ 🌟 ✨ 🎈 ⭐ 🌟 ✨';position:fixed;top:0;left:0;right:0;bottom:0;font-size:28px;display:flex;flex-wrap:wrap;gap:60px;padding:20px;opacity:.07;pointer-events:none;z-index:0;word-break:break-all;}
+
+/* ── NAV ── */
+.nav-bar{position:fixed;top:0;left:0;right:0;background:linear-gradient(90deg,#2C2C3E,#3D3D5C);display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 10px;z-index:200;flex-wrap:wrap;box-shadow:0 3px 12px rgba(0,0,0,.3);}
+.nav-btn{background:white;border:none;border-radius:25px;padding:5px 13px;font-family:'Fredoka One',cursive;font-size:12px;cursor:pointer;transition:all .18s;color:#333;}
+.nav-btn:hover{background:var(--sun);transform:scale(1.1);}
+.print-btn{background:#2ECC71;color:white;border:none;border-radius:25px;padding:5px 14px;font-family:'Fredoka One',cursive;font-size:12px;cursor:pointer;transition:all .18s;}
+.print-btn:hover{background:#27ae60;transform:scale(1.1);}
+
+/* ── PAGE ── */
+.page{width:210mm;min-height:297mm;margin:14px auto;background:white;position:relative;overflow:hidden;page-break-after:always;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.14);z-index:1;}
+.page-header{padding:18px 22px 15px;display:flex;align-items:center;gap:13px;position:relative;}
+.page-header h1{font-family:'Fredoka One',cursive;font-size:26px;line-height:1.1;color:white;text-shadow:2px 2px 0 rgba(0,0,0,.18);}
+.header-sub{font-size:10px;font-weight:800;color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:1px;}
+.header-icon{font-size:42px;filter:drop-shadow(2px 2px 4px rgba(0,0,0,.2));}
+.page-num{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-family:'Fredoka One',cursive;font-size:28px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;box-shadow:0 3px 8px rgba(0,0,0,.2);}
+.p1 .page-header{background:linear-gradient(135deg,#FFD93D,#FF6B35);}
+.p1 .page-num{background:#E74C3C;}
+.p2 .page-header{background:linear-gradient(135deg,#FF6B9D,#9B59B6);}
+.p2 .page-num{background:#3498DB;}
+.p3 .page-header{background:linear-gradient(135deg,#1ABC9C,#3498DB);}
+.p3 .page-num{background:#FF6B35;}
+.p4 .page-header{background:linear-gradient(135deg,#9B59B6,#3498DB);}
+.p4 .page-num{background:#2ECC71;}
+.p5 .page-header{background:linear-gradient(135deg,#FF6B35,#E74C3C);}
+.p5 .page-num{background:var(--sun);color:#333;}
+.p6 .page-header{background:linear-gradient(135deg,#2ECC71,#1ABC9C);}
+.p6 .page-num{background:#9B59B6;}
+.page-body{padding:15px 20px 18px;}
+
+/* ── LABELS ── */
+.lbl{display:inline-flex;align-items:center;gap:5px;font-family:'Fredoka One',cursive;font-size:12px;padding:4px 13px;border-radius:25px;color:white;margin-bottom:8px;}
+.lbl-t{background:#3498DB;} .lbl-s{background:#2ECC71;} .lbl-g{background:#E74C3C;} .lbl-v{background:#9B59B6;} .lbl-l{background:#FF6B9D;} .lbl-r{background:#FF6B35;}
+
+/* ── VOCAB CARDS ── */
+.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
+.vcard{border-radius:16px;padding:12px 8px;text-align:center;border:3px solid transparent;transition:all .2s;cursor:pointer;position:relative;overflow:hidden;}
+.vcard::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.4);opacity:0;transition:.2s;}
+.vcard:hover{transform:scale(1.06);}
+.vcard:hover::before{opacity:1;}
+.vcard:active{transform:scale(.97);}
+.vcard .em{font-size:42px;display:block;margin-bottom:5px;filter:drop-shadow(1px 2px 3px rgba(0,0,0,.15));}
+.vcard .ph{font-family:'Fredoka One',cursive;font-size:13px;line-height:1.2;margin-bottom:3px;}
+.vcard .tr{font-size:10px;font-weight:800;color:rgba(0,0,0,.45);font-style:italic;}
+.vcard .speaking{display:none;position:absolute;top:5px;right:8px;font-size:14px;animation:bounce .5s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* ── SPEECH BUBBLES ── */
+.chat-row{display:flex;gap:10px;align-items:flex-end;margin-bottom:12px;}
+.chat-row.right{flex-direction:row-reverse;}
+.avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;border:3px solid white;box-shadow:0 3px 8px rgba(0,0,0,.15);}
+.bubble-box{border-radius:18px;padding:9px 14px;font-weight:700;font-size:13px;max-width:200px;cursor:pointer;transition:all .18s;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.1);}
+.bubble-box:hover{transform:scale(1.03);}
+.bubble-box::after{content:'▼';position:absolute;bottom:-13px;font-size:10px;}
+.bub-y{background:#FFD93D;color:#333;border-bottom-left-radius:4px;} .bub-y::after{left:16px;color:#FFD93D;}
+.bub-b{background:#3498DB;color:white;border-bottom-right-radius:4px;} .bub-b::after{right:16px;color:#3498DB;}
+.bub-p{background:#FF6B9D;color:white;border-bottom-left-radius:4px;} .bub-p::after{left:16px;color:#FF6B9D;}
+.bub-g{background:#2ECC71;color:white;border-bottom-right-radius:4px;} .bub-g::after{right:16px;color:#2ECC71;}
+.bub-o{background:#FF6B35;color:white;border-bottom-left-radius:4px;} .bub-o::after{left:16px;color:#FF6B35;}
+
+/* ── EXERCISE BOX ── */
+.exbox{border-radius:14px;padding:13px 14px;margin-bottom:11px;border:2.5px solid rgba(0,0,0,.06);}
+
+/* ── BUTTONS ── */
+.btn{border:none;border-radius:25px;padding:8px 20px;font-family:'Fredoka One',cursive;font-size:13px;cursor:pointer;transition:all .18s;box-shadow:0 3px 8px rgba(0,0,0,.15);}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.2);}
+.btn:active{transform:translateY(1px);}
+.btn-blue{background:#3498DB;color:white;}
+.btn-green{background:#2ECC71;color:white;}
+.btn-orange{background:#FF6B35;color:white;}
+.btn-purple{background:#9B59B6;color:white;}
+.btn-red{background:#E74C3C;color:white;}
+.btn-yellow{background:#FFD93D;color:#333;}
+.btn-pink{background:#FF6B9D;color:white;}
+.btn-sm{padding:5px 13px;font-size:11px;}
+
+/* ── FEEDBACK ── */
+.feedback{font-family:'Fredoka One',cursive;font-size:15px;text-align:center;min-height:24px;margin-top:7px;transition:all .3s;padding:4px;}
+
+/* ── TRACE LETTERS ── */
+.trace-canvas{border:3px dashed #ccc;border-radius:12px;cursor:crosshair;display:block;background:white;touch-action:none;}
+.color-dot{width:26px;height:26px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .18s;display:inline-block;}
+.color-dot:hover,.color-dot.active-color{transform:scale(1.2);border-color:#333;}
+.draw-controls{display:flex;gap:7px;margin-top:7px;flex-wrap:wrap;align-items:center;}
+
+/* ── CHOICE BUTTONS (LISTEN & CLICK) ── */
+.choice-btn{border-radius:14px;padding:9px 10px;font-weight:800;font-size:11px;cursor:pointer;border:3px solid transparent;transition:all .2s;text-align:center;background:white;box-shadow:0 2px 7px rgba(0,0,0,.1);}
+.choice-btn:hover{transform:scale(1.05);}
+.choice-btn.selected-c{border-color:#9B59B6;background:#F3E5F5;}
+.choice-btn.correct-c{border-color:#2ECC71!important;background:#C8E6C9!important;animation:popIn .3s;}
+.choice-btn.wrong-c{border-color:#E74C3C!important;background:#FFCDD2!important;animation:shake .3s;}
+
+@keyframes popIn{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}100%{transform:translateX(0)}}
+@keyframes tada{0%{transform:scale(1)}10%{transform:scale(.9)rotate(-3deg)}20%{transform:scale(.9)rotate(-3deg)}30%{transform:scale(1.1)rotate(3deg)}40%{transform:scale(1.1)rotate(-3deg)}50%{transform:scale(1.1)rotate(3deg)}60%{transform:scale(1.1)rotate(-3deg)}70%{transform:scale(1.1)rotate(3deg)}80%{transform:scale(1.1)rotate(-3deg)}90%{transform:scale(1.1)rotate(3deg)}100%{transform:scale(1)rotate(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sparkle{0%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(0)}}
+
+/* ── BLANK INPUT ── */
+.blank-input{display:inline-block;width:90px;border:none;border-bottom:3px solid #9B59B6;background:transparent;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;text-align:center;outline:none;padding:2px 4px;color:#333;}
+.blank-input.correct{border-bottom-color:#2ECC71;background:#E8F5E9;border-radius:6px 6px 0 0;}
+.blank-input.wrong{border-bottom-color:#E74C3C;background:#FFEBEE;border-radius:6px 6px 0 0;}
+
+/* ── WORD BANK ── */
+.word-bank{display:flex;flex-wrap:wrap;gap:7px;background:white;border:3px dashed #9B59B6;border-radius:12px;padding:8px 12px;margin-bottom:10px;}
+.wb-word{background:#9B59B6;color:white;border-radius:20px;padding:3px 11px;font-size:11px;font-weight:700;cursor:pointer;transition:all .15s;user-select:none;}
+.wb-word:hover{transform:scale(1.05);background:#7D3C98;}
+.wb-word:active{transform:scale(.95);}
+
+/* ── FAMILY FACE ── */
+.family-card{border-radius:16px;padding:10px;text-align:center;cursor:pointer;transition:all .22s;border:3px solid transparent;user-select:none;}
+.family-card:hover{transform:scale(1.06);}
+.family-card.revealed{border-style:solid;animation:tada .6s;}
+.family-emoji{font-size:50px;display:block;filter:drop-shadow(2px 3px 5px rgba(0,0,0,.15));}
+.family-label{font-family:'Fredoka One',cursive;font-size:16px;margin-top:5px;}
+.family-phrase{font-size:11px;font-weight:700;color:rgba(0,0,0,.5);margin-top:3px;}
+
+/* ── STAR RATING ── */
+.star{font-size:26px;cursor:pointer;transition:transform .2s;display:inline-block;}
+.star:hover{transform:scale(1.3);}
+
+/* ── DROP ZONES ── */
+.drop-zone{border:3px dashed #ccc;border-radius:12px;padding:8px 11px;min-height:42px;min-width:90px;display:flex;align-items:center;justify-content:center;transition:all .2s;background:rgba(255,255,255,.6);font-size:11px;color:#aaa;font-weight:700;}
+.drop-zone.drag-over{border-color:#3498DB;background:#E3F2FD;transform:scale(1.03);}
+.drop-zone.filled{border-color:#2ECC71;background:#E8F5E9;color:#333;}
+.drop-zone.correct{border-color:#2ECC71;background:#C8E6C9!important;animation:popIn .3s;}
+.drop-zone.wrong{border-color:#E74C3C;background:#FFCDD2!important;animation:shake .3s;}
+.drag-item{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px;cursor:grab;user-select:none;border:2.5px solid rgba(0,0,0,.1);transition:all .15s;box-shadow:0 2px 6px rgba(0,0,0,.1);}
+.drag-item:active{cursor:grabbing;transform:scale(1.07);}
+.drag-item.dragging{opacity:.45;}
+
+/* ── CELEBRATE OVERLAY ── */
+.celebrate{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:999;align-items:center;justify-content:center;flex-direction:column;}
+.celebrate.show{display:flex;animation:fadeIn .3s;}
+.celebrate-box{background:white;border-radius:30px;padding:30px 40px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3);animation:popIn .4s;}
+.celebrate-emoji{font-size:70px;display:block;animation:float 1.5s infinite;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── ROLEPLAY CARD ── */
+.rp-card{border-radius:14px;padding:10px 13px;margin-bottom:7px;cursor:pointer;border:3px solid transparent;transition:all .2s;}
+.rp-card:hover{transform:translateX(4px);}
+.rp-card.played{border-style:solid;animation:popIn .3s;}
+
+/* ── CONFETTI ── */
+.confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1000;overflow:hidden;}
+.conf{position:absolute;width:10px;height:10px;border-radius:2px;animation:fall linear forwards;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+
+@media print{
+  body{background:white;padding-top:0;}
+  .page{box-shadow:none;margin:0;border-radius:0;}
+  .no-print{display:none!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<div class="nav-bar no-print">
+  <a href="#p1"><button class="nav-btn">🌞 Conversations</button></a>
+  <a href="#p2"><button class="nav-btn">👨‍👩‍👧‍👦 My Family</button></a>
+  <a href="#p3"><button class="nav-btn">✏️ Grammar</button></a>
+  <a href="#p4"><button class="nav-btn">👂 Listen</button></a>
+  <a href="#p5"><button class="nav-btn">🎭 Role Play</button></a>
+  <a href="#p6"><button class="nav-btn">⭐ My Work</button></a>
+  <button class="print-btn no-print" onclick="window.print()">🖨️ Print</button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 1 — HI! HOW ARE YOU? CONVERSATIONS + TRACE
+════════════════════════════════════════════ -->
+<div class="page p1" id="p1">
+  <div class="page-header">
+    <span class="header-icon">🌞</span>
+    <div>
+      <div class="header-sub">Everyone 1 · Unit 1</div>
+      <h1>Hi! How Are You? 👋</h1>
+    </div>
+    <div class="page-num">1</div>
+  </div>
+  <div class="page-body">
+
+    <div class="lbl lbl-v">👂 Listen and say! 🔊 Tap to hear!</div>
+
+    <!-- VOCAB CARDS — greetings -->
+    <div class="vocab-grid" style="grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:11px;">
+      <div class="vcard" style="background:#FFF9C4;border-color:#FFD93D;" onclick="speakAndBounce(this,'Good morning!')">
+        <span class="em">🌅</span>
+        <div class="ph" style="color:#E65100;">Good morning!</div>
+        <div class="tr">Buenos días</div>
+        <span class="speaking">🔊</span>
+      </div>
+      <div class="vcard" style="background:#E3F2FD;border-color:#3498DB;" onclick="speakAndBounce(this,'How are you?')">
+        <span class="em">😊</span>
+        <div class="ph" style="color:#1565C0;">How are you?</div>
+        <div class="tr">¿Cómo estás?</div>
+        <span class="speaking">🔊</span>
+      </div>
+      <div class="vcard" style="background:#E8F5E9;border-color:#2ECC71;" onclick="speakAndBounce(this,"I'm fine!")">
+        <span class="em">😁</span>
+        <div class="ph" style="color:#1B5E20;">I'm fine!</div>
+        <div class="tr">¡Estoy bien!</div>
+        <span class="speaking">🔊</span>
+      </div>
+      <div class="vcard" style="background:#FCE4EC;border-color:#FF6B9D;" onclick="speakAndBounce(this,'And you?')">
+        <span class="em">🤗</span>
+        <div class="ph" style="color:#880E4F;">And you?</div>
+        <div class="tr">¿Y tú?</div>
+        <span class="speaking">🔊</span>
+      </div>
+      <div class="vcard" style="background:#F3E5F5;border-color:#9B59B6;" onclick="speakAndBounce(this,'Thank you!')">
+        <span class="em">🙏</span>
+        <div class="ph" style="color:#4A148C;">Thank you!</div>
+        <div class="tr">¡Gracias!</div>
+        <span class="speaking">🔊</span>
+      </div>
+      <div class="vcard" style="background:#FBE9E7;border-color:#FF6B35;" onclick="speakAndBounce(this,'Good afternoon!')">
+        <span class="em">☀️</span>
+        <div class="ph" style="color:#BF360C;">Good afternoon!</div>
+        <div class="tr">Buenas tardes</div>
+        <span class="speaking">🔊</span>
+      </div>
+    </div>
+    <div style="font-size:10px;color:#aaa;text-align:center;margin-bottom:11px;">👆 ¡Toca las tarjetas para escuchar! / Tap to hear!</div>
+
+    <!-- CONVERSATION 1 -->
+    <div class="exbox" style="background:#FFFDE7;">
+      <div class="lbl lbl-t" style="margin-bottom:8px;">💬 Conversation 1 – Morning Greetings 🌞</div>
+      <div style="font-size:10px;font-weight:700;color:#888;margin-bottom:9px;">👆 Tap each bubble to hear it!</div>
+      <div class="chat-row">
+        <div class="avatar" style="background:#FFD93D;">🧒</div>
+        <div class="bubble-box bub-y" onclick="speakLine('Good morning! How are you?')">Good morning! How are you? 🌅</div>
+      </div>
+      <div style="height:6px;"></div>
+      <div class="chat-row right">
+        <div class="avatar" style="background:#3498DB;">👧</div>
+        <div class="bubble-box bub-b" onclick="speakLine('I am fine, thank you! And you?')">I'm fine, thank you! And you? 😊</div>
+      </div>
+      <div style="height:6px;"></div>
+      <div class="chat-row">
+        <div class="avatar" style="background:#FFD93D;">🧒</div>
+        <div class="bubble-box bub-y" onclick="speakLine('I am fine too, thank you!')">I'm fine too, thank you! 🎉</div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap;">
+        <button class="btn btn-yellow btn-sm" onclick="playConvo1()">▶ Play All! 🔊</button>
+        <button class="btn btn-sm" style="background:#ddd;color:#555;" onclick="stopSpeech()">⏹ Stop</button>
+      </div>
+    </div>
+
+    <!-- CONVERSATION 2 -->
+    <div class="exbox" style="background:#E8F5E9;">
+      <div class="lbl lbl-s" style="margin-bottom:8px;">💬 Conversation 2 – Afternoon Greetings ☀️</div>
+      <div class="chat-row">
+        <div class="avatar" style="background:#2ECC71;">👦</div>
+        <div class="bubble-box bub-g" onclick="speakLine('Good afternoon! What is your name?')">Good afternoon! What's your name? ☀️</div>
+      </div>
+      <div style="height:6px;"></div>
+      <div class="chat-row right">
+        <div class="avatar" style="background:#FF6B9D;">👩</div>
+        <div class="bubble-box bub-p" onclick="speakLine('My name is Sofia. And you?')">My name is Sofia. And you? 🌸</div>
+      </div>
+      <div style="height:6px;"></div>
+      <div class="chat-row">
+        <div class="avatar" style="background:#2ECC71;">👦</div>
+        <div class="bubble-box bub-g" onclick="speakLine('My name is Leo. Nice to meet you!')">My name is Leo. Nice to meet you! 🤝</div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap;">
+        <button class="btn btn-green btn-sm" onclick="playConvo2()">▶ Play All! 🔊</button>
+        <button class="btn btn-sm" style="background:#ddd;color:#555;" onclick="stopSpeech()">⏹ Stop</button>
+      </div>
+    </div>
+
+    <!-- TRACE AND SAY -->
+    <div class="exbox" style="background:#F3E5F5;">
+      <div class="lbl lbl-v" style="margin-bottom:7px;">✏️ Trace and Say! 🎨</div>
+      <div style="font-size:11px;font-weight:700;color:#7B1FA2;margin-bottom:6px;">Draw over the dotted letters, then say them out loud! 🗣️</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div style="background:white;border-radius:12px;padding:8px;text-align:center;border:2.5px solid #9B59B6;">
+          <div style="font-family:'Fredoka One',cursive;font-size:20px;color:#ddd;letter-spacing:4px;border-bottom:2px dashed #9B59B6;padding-bottom:4px;margin-bottom:4px;">H i</div>
+          <div style="font-size:18px;">👋</div>
+          <canvas class="trace-canvas" id="traceHi" width="150" height="60" style="width:100%;height:60px;margin-top:4px;"></canvas>
+        </div>
+        <div style="background:white;border-radius:12px;padding:8px;text-align:center;border:2.5px solid #FF6B9D;">
+          <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#ddd;letter-spacing:2px;border-bottom:2px dashed #FF6B9D;padding-bottom:4px;margin-bottom:4px;">Hello</div>
+          <div style="font-size:18px;">😃</div>
+          <canvas class="trace-canvas" id="traceHello" width="150" height="60" style="width:100%;height:60px;margin-top:4px;"></canvas>
+        </div>
+        <div style="background:white;border-radius:12px;padding:8px;text-align:center;border:2.5px solid #FFD93D;">
+          <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#ddd;letter-spacing:2px;border-bottom:2px dashed #FFD93D;padding-bottom:4px;margin-bottom:4px;">Good morning</div>
+          <div style="font-size:18px;">🌅</div>
+          <canvas class="trace-canvas" id="traceMorning" width="150" height="60" style="width:100%;height:60px;margin-top:4px;"></canvas>
+        </div>
+        <div style="background:white;border-radius:12px;padding:8px;text-align:center;border:2.5px solid #2ECC71;">
+          <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#ddd;letter-spacing:2px;border-bottom:2px dashed #2ECC71;padding-bottom:4px;margin-bottom:4px;">I'm fine!</div>
+          <div style="font-size:18px;">😁</div>
+          <canvas class="trace-canvas" id="traceFine" width="150" height="60" style="width:100%;height:60px;margin-top:4px;"></canvas>
+        </div>
+      </div>
+      <div class="draw-controls no-print">
+        <span style="font-size:11px;font-weight:800;color:#7B1FA2;">🎨 Color:</span>
+        <div class="color-dot active-color" style="background:#9B59B6;" onclick="setTraceColor('#9B59B6',this)"></div>
+        <div class="color-dot" style="background:#E74C3C;" onclick="setTraceColor('#E74C3C',this)"></div>
+        <div class="color-dot" style="background:#3498DB;" onclick="setTraceColor('#3498DB',this)"></div>
+        <div class="color-dot" style="background:#2ECC71;" onclick="setTraceColor('#2ECC71',this)"></div>
+        <div class="color-dot" style="background:#FF6B35;" onclick="setTraceColor('#FF6B35',this)"></div>
+        <div class="color-dot" style="background:#FFD93D;" onclick="setTraceColor('#FFD93D',this)"></div>
+        <button class="btn btn-sm" style="background:#ddd;color:#555;margin-left:4px;" onclick="clearAllTrace()">🧹 Clear</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 2 — FAMILY 👨‍👩‍👧‍👦
+════════════════════════════════════════════ -->
+<div class="page p2" id="p2">
+  <div class="page-header">
+    <span class="header-icon">👨‍👩‍👧‍👦</span>
+    <div>
+      <div class="header-sub">Everyone 1 · Unit 1</div>
+      <h1>My Family 💕</h1>
+    </div>
+    <div class="page-num">2</div>
+  </div>
+  <div class="page-body">
+
+    <div class="lbl lbl-l">👆 Tap to meet the family! 🏠</div>
+
+    <!-- FAMILY CARDS INTERACTIVE -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:13px;" id="familyGrid">
+      <div class="family-card" style="background:#FFF9C4;border-color:#FFD93D;" data-label="dad" data-phrase="This is my dad!" data-emoji="👨" onclick="revealFamily(this)">
+        <span class="family-emoji">👨</span>
+        <div class="family-label" style="color:#E65100;">Dad 👨</div>
+        <div class="family-phrase">Tap me! 👆</div>
+      </div>
+      <div class="family-card" style="background:#E3F2FD;border-color:#3498DB;" data-label="mom" data-phrase="This is my mom!" data-emoji="👩" onclick="revealFamily(this)">
+        <span class="family-emoji">👩</span>
+        <div class="family-label" style="color:#1565C0;">Mom 👩</div>
+        <div class="family-phrase">Tap me! 👆</div>
+      </div>
+      <div class="family-card" style="background:#E8F5E9;border-color:#2ECC71;" data-label="brother" data-phrase="This is my brother!" data-emoji="👦" onclick="revealFamily(this)">
+        <span class="family-emoji">👦</span>
+        <div class="family-label" style="color:#1B5E20;">Brother 👦</div>
+        <div class="family-phrase">Tap me! 👆</div>
+      </div>
+      <div class="family-card" style="background:#FCE4EC;border-color:#FF6B9D;" data-label="sister" data-phrase="This is my sister!" data-emoji="👧" onclick="revealFamily(this)">
+        <span class="family-emoji">👧</span>
+        <div class="family-label" style="color:#880E4F;">Sister 👧</div>
+        <div class="family-phrase">Tap me! 👆</div>
+      </div>
+    </div>
+
+    <!-- SENTENCE BUILDER -->
+    <div class="exbox" style="background:#FFF9C4;">
+      <div class="lbl lbl-t" style="margin-bottom:7px;">🗣️ Say it! Tap the words to make a sentence! ✨</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;" id="sentBuilder">
+        <button class="btn btn-yellow" onclick="addWord('This is')">This is</button>
+        <button class="btn btn-orange" onclick="addWord('my')">my</button>
+        <button class="btn btn-pink" onclick="addWord('dad!')">dad! 👨</button>
+        <button class="btn btn-blue" onclick="addWord('mom!')">mom! 👩</button>
+        <button class="btn btn-green" onclick="addWord('brother!')">brother! 👦</button>
+        <button class="btn" style="background:#FF6B9D;color:white;" onclick="addWord('sister!')">sister! 👧</button>
+      </div>
+      <div style="min-height:50px;background:white;border-radius:12px;padding:10px 14px;font-family:'Fredoka One',cursive;font-size:18px;color:#333;border:3px solid #FFD93D;display:flex;align-items:center;flex-wrap:wrap;gap:6px;" id="sentDisplay">
+        <span style="color:#ccc;font-size:14px;">Tap words above to build a sentence! 👆</span>
+      </div>
+      <div style="display:flex;gap:7px;margin-top:8px;">
+        <button class="btn btn-yellow btn-sm" onclick="speakSentence()">🔊 Say it!</button>
+        <button class="btn btn-sm" style="background:#ddd;color:#555;" onclick="clearSentence()">🧹 Clear</button>
+      </div>
+    </div>
+
+    <!-- DRAW MY FAMILY -->
+    <div class="exbox" style="background:#E8F5E9;">
+      <div class="lbl lbl-s" style="margin-bottom:6px;">🎨 Draw and introduce your family! 👨‍👩‍👧‍👦</div>
+      <div style="font-size:11px;font-weight:700;color:#1B5E20;margin-bottom:8px;">Draw faces in the boxes, then tap to introduce them! 🖍️</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+        <div style="text-align:center;">
+          <canvas class="trace-canvas" id="drawDad" width="100" height="100" style="width:100%;height:100px;border-radius:12px;border:3px dashed #FFD93D;"></canvas>
+          <div style="margin-top:5px;">
+            <button class="btn btn-sm btn-yellow" onclick="speakLine('This is my dad!')">👨 My Dad</button>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <canvas class="trace-canvas" id="drawMom" width="100" height="100" style="width:100%;height:100px;border-radius:12px;border:3px dashed #FF6B9D;"></canvas>
+          <div style="margin-top:5px;">
+            <button class="btn btn-sm btn-pink" onclick="speakLine('This is my mom!')">👩 My Mom</button>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <canvas class="trace-canvas" id="drawBrother" width="100" height="100" style="width:100%;height:100px;border-radius:12px;border:3px dashed #3498DB;"></canvas>
+          <div style="margin-top:5px;">
+            <button class="btn btn-sm btn-blue" onclick="speakLine('This is my brother!')">👦 My Brother</button>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <canvas class="trace-canvas" id="drawSister" width="100" height="100" style="width:100%;height:100px;border-radius:12px;border:3px dashed #2ECC71;"></canvas>
+          <div style="margin-top:5px;">
+            <button class="btn btn-sm btn-green" onclick="speakLine('This is my sister!')">👧 My Sister</button>
+          </div>
+        </div>
+      </div>
+      <div class="draw-controls no-print" style="margin-top:8px;">
+        <span style="font-size:11px;font-weight:800;color:#1B5E20;">🎨 Color:</span>
+        <div class="color-dot active-color" style="background:#9B59B6;" onclick="setDrawColor('#9B59B6',this,'family')"></div>
+        <div class="color-dot" style="background:#E74C3C;" onclick="setDrawColor('#E74C3C',this,'family')"></div>
+        <div class="color-dot" style="background:#3498DB;" onclick="setDrawColor('#3498DB',this,'family')"></div>
+        <div class="color-dot" style="background:#FF6B35;" onclick="setDrawColor('#FF6B35',this,'family')"></div>
+        <div class="color-dot" style="background:#2ECC71;" onclick="setDrawColor('#2ECC71',this,'family')"></div>
+        <div class="color-dot" style="background:#FFD93D;" onclick="setDrawColor('#FFD93D',this,'family')"></div>
+        <button class="btn btn-sm" style="background:#ddd;color:#555;margin-left:4px;" onclick="clearFamilyDraw()">🧹 Clear</button>
+      </div>
+    </div>
+
+    <!-- MATCH FAMILY EXERCISE -->
+    <div class="exbox" style="background:#F3E5F5;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div class="lbl lbl-v" style="margin:0;">🎯 Match the family! Draw lines! ✏️</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-purple btn-sm" onclick="checkFamilyMatch()">✔ Check!</button>
+          <button class="btn btn-sm" style="background:#ddd;color:#555;" onclick="resetFamilyMatch()">↺ Reset</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:36px;text-align:center;cursor:pointer;" onclick="selectFamPic('dad')">👨</div>
+          <div style="font-size:36px;text-align:center;cursor:pointer;" onclick="selectFamPic('mom')">👩</div>
+          <div style="font-size:36px;text-align:center;cursor:pointer;" onclick="selectFamPic('brother')">👦</div>
+          <div style="font-size:36px;text-align:center;cursor:pointer;" onclick="selectFamPic('sister')">👧</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+          <div style="font-size:20px;color:#ccc;">→</div>
+          <div style="font-size:20px;color:#ccc;">→</div>
+          <div style="font-size:20px;color:#ccc;">→</div>
+          <div style="font-size:20px;color:#ccc;">→</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="choice-btn" id="fm_sister" onclick="matchFam('sister')">This is my sister 👧</button>
+          <button class="choice-btn" id="fm_dad" onclick="matchFam('dad')">This is my dad 👨</button>
+          <button class="choice-btn" id="fm_brother" onclick="matchFam('brother')">This is my brother 👦</button>
+          <button class="choice-btn" id="fm_mom" onclick="matchFam('mom')">This is my mom 👩</button>
+        </div>
+      </div>
+      <div id="famMatchFeedback" class="feedback"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 3 — GRAMMAR ✏️
+════════════════════════════════════════════ -->
+<div class="page p3" id="p3">
+  <div class="page-header">
+    <span class="header-icon">📚</span>
+    <div>
+      <div class="header-sub">Everyone 1 · Unit 1</div>
+      <h1>Let's Read & Write! ✏️</h1>
+    </div>
+    <div class="page-num">3</div>
+  </div>
+  <div class="page-body">
+
+    <!-- GRAMMAR BOX -->
+    <div style="background:linear-gradient(135deg,#E3F2FD,#F3E5F5);border-radius:16px;padding:13px;margin-bottom:13px;border:3px solid #9B59B6;">
+      <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#4A148C;text-align:center;margin-bottom:10px;">📖 Grammar Box 💡</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="background:white;border-radius:12px;padding:9px;cursor:pointer;" onclick="speakLine('Good morning! How are you?')">
+          <div style="font-size:22px;text-align:center;">🌅</div>
+          <div style="font-family:'Fredoka One',cursive;font-size:13px;color:#E65100;text-align:center;">Good morning!</div>
+          <div style="font-family:'Fredoka One',cursive;font-size:12px;color:#3498DB;text-align:center;">How are you?</div>
+        </div>
+        <div style="background:white;border-radius:12px;padding:9px;cursor:pointer;" onclick="speakLine('Hi! I am fine, thank you!')">
+          <div style="font-size:22px;text-align:center;">😊</div>
+          <div style="font-family:'Fredoka One',cursive;font-size:13px;color:#9B59B6;text-align:center;">Hi! I'm fine,</div>
+          <div style="font-family:'Fredoka One',cursive;font-size:12px;color:#2ECC71;text-align:center;">thank you!</div>
+        </div>
+        <div style="background:white;border-radius:12px;padding:9px;cursor:pointer;" onclick="speakLine('Good afternoon! What is your name?')">
+          <div style="font-size:22px;text-align:center;">☀️</div>
+          <div style="font-family:'Fredoka One',cursive;font-size:13px;color:#FF6B35;text-align:center;">Good afternoon!</div>
+          <div style="font-family:'Fredoka One',cursive;font-size:12px;color:#3498DB;text-align:center;">What's your name?</div>
+        </div>
+        <div style="background:white;border-radius:12px;padding:9px;cursor:pointer;" onclick="speakLine('My name is...')">
+          <div style="font-size:22px;text-align:center;">🏷️</div>
+          <div style="font-family:'Fredoka One',cursive;font-size:13px;color:#FF6B9D;text-align:center;">My name is...</div>
+          <div style="font-family:'Fredoka One',cursive;font-size:12px;color:#1B5E20;text-align:center;">And you? 🤝</div>
+        </div>
+      </div>
+      <div style="font-size:10px;color:#888;text-align:center;margin-top:7px;">👆 Tap any box to hear it!</div>
+    </div>
+
+    <!-- EXERCISE: READ & MATCH QUESTIONS -->
+    <div class="exbox" style="background:#FFF9C4;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div class="lbl lbl-t" style="margin:0;">🎯 Match the question and answer! 🔗</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-yellow btn-sm" onclick="checkQA()">✔ Check!</button>
+          <button class="btn btn-sm" style="background:#ddd;color:#555;" onclick="resetQA()">↺ Reset</button>
+        </div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:#E65100;margin-bottom:9px;">Click a question 💬, then click the answer! 💡</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="display:flex;flex-direction:column;gap:7px;" id="qaLeft">
+          <button class="choice-btn" id="q1" data-id="1" onclick="selectQ(this)" style="background:#FFFDE7;border-color:#FFD93D;font-size:12px;">🌅 Good morning! How are you?</button>
+          <button class="choice-btn" id="q2" data-id="2" onclick="selectQ(this)" style="background:#E3F2FD;border-color:#3498DB;font-size:12px;">☀️ Good afternoon!</button>
+          <button class="choice-btn" id="q3" data-id="3" onclick="selectQ(this)" style="background:#F3E5F5;border-color:#9B59B6;font-size:12px;">🏷️ What's your name?</button>
+          <button class="choice-btn" id="q4" data-id="4" onclick="selectQ(this)" style="background:#FCE4EC;border-color:#FF6B9D;font-size:12px;">🤗 And you?</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;" id="qaRight">
+          <button class="choice-btn" id="a3" data-ans="3" onclick="selectA(this)" style="background:#E8F5E9;border-color:#2ECC71;font-size:12px;">🏷️ My name is Leo!</button>
+          <button class="choice-btn" id="a1" data-ans="1" onclick="selectA(this)" style="background:#FFF9C4;border-color:#FFD93D;font-size:12px;">😁 I'm fine, thank you!</button>
+          <button class="choice-btn" id="a4" data-ans="4" onclick="selectA(this)" style="background:#FCE4EC;border-color:#FF6B9D;font-size:12px;">😊 I'm fine too!</button>
+          <button class="choice-btn" id="a2" data-ans="2" onclick="selectA(this)" style="background:#E3F2FD;border-color:#3498DB;font-size:12px;">☀️ Good afternoon!</button>
+        </div>
+      </div>
+      <div id="qaFeedback" class="feedback"></div>
+    </div>
+
+    <!-- FILL IN THE BLANKS -->
+    <div class="exbox" style="background:#E8F5E9;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div class="lbl lbl-s" style="margin:0;">✏️ Fill in the blanks! 📝</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-green btn-sm" onclick="checkFillGrammar()">✔ Check!</button>
+          <button class="btn btn-sm" style="background:#ddd;color:#555;" onclick="resetFillGrammar()">↺ Reset</button>
+        </div>
+      </div>
+      <div class="word-bank">
+        <span style="font-size:10px;font-weight:800;color:#9B59B6;margin-right:4px;">📦 Words:</span>
+        <span class="wb-word" onclick="copyWb('morning')">morning</span>
+        <span class="wb-word" onclick="copyWb('fine')">fine</span>
+        <span class="wb-word" onclick="copyWb('name')">name</span>
+        <span class="wb-word" onclick="copyWb('you')">you</span>
+        <span class="wb-word" onclick="copyWb('thank')">thank</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px;">
+        <div style="font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="background:#FF6B35;color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One';font-size:13px;flex-shrink:0;">1</span>
+          <span>🌅 Good</span> <input class="blank-input" id="gr1" placeholder="_ _ _ _ _ _ _" autocomplete="off"> <span>! 😊</span>
+        </div>
+        <div style="font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="background:#3498DB;color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One';font-size:13px;flex-shrink:0;">2</span>
+          <span>😊 I'm</span> <input class="blank-input" id="gr2" placeholder="_ _ _ _" autocomplete="off"> <span>!</span>
+        </div>
+        <div style="font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="background:#2ECC71;color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One';font-size:13px;flex-shrink:0;">3</span>
+          <span>🏷️ What's your</span> <input class="blank-input" id="gr3" placeholder="_ _ _ _" autocomplete="off"> <span>? 🤷</span>
+        </div>
+        <div style="font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="background:#9B59B6;color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One';font-size:13px;flex-shrink:0;">4</span>
+          <span>🙏</span> <input class="blank-input" id="gr4" placeholder="_ _ _ _ _" autocomplete="off"> <span>you!</span>
+        </div>
+        <div style="font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="background:#FF6B9D;color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One';font-size:13px;flex-shrink:0;">5</span>
+          <span>🤗 And</span> <input class="blank-input" id="gr5" placeholder="_ _ _" autocomplete="off"> <span>?</span>
+        </div>
+      </div>
+      <div id="grammarFeedback" class="feedback"></div>
+    </div>
+
+    <!-- ABOUT YOU -->
+    <div class="exbox" style="background:#F3E5F5;">
+      <div class="lbl lbl-v" style="margin-bottom:7px;">🙋 About You! 🌟 Fill in YOUR answers!</div>
+      <div style="font-size:11px;font-weight:700;color:#7B1FA2;margin-bottom:9px;">Write about yourself! ✏️</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;">
+          <span>🏷️ My name is</span>
+          <input type="text" style="border:none;border-bottom:3px solid #9B59B6;background:transparent;font-family:'Nunito';font-size:14px;font-weight:800;outline:none;width:130px;color:#333;" id="myName" placeholder="your name...">
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;">
+          <span>😊 I'm</span>
+          <input type="text" style="border:none;border-bottom:3px solid #3498DB;background:transparent;font-family:'Nunito';font-size:14px;font-weight:800;outline:none;width:60px;color:#333;" id="myAge" placeholder="5">
+          <span>years old 🎂</span>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <button class="btn btn-purple" onclick="speakAboutMe()">🔊 Say it out loud!</button>
+      </div>
+      <div id="aboutFeedback" style="font-family:'Fredoka One',cursive;font-size:14px;color:#7B1FA2;margin-top:6px;min-height:22px;"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 4 — LISTEN & CHECK 👂
+════════════════════════════════════════════ -->
+<div class="page p4" id="p4">
+  <div class="page-header">
+    <span class="header-icon">👂</span>
+    <div>
+      <div class="header-sub">Everyone 1 · Unit 1</div>
+      <h1>Listen & Choose! 🎧</h1>
+    </div>
+    <div class="page-num">4</div>
+  </div>
+  <div class="page-body">
+
+    <div class="lbl lbl-l">👂 Listen carefully and choose the right answer! ✅</div>
+
+    <!-- LISTEN EXERCISES -->
+    <div id="listenExercises">
+
+      <!-- Q1 -->
+      <div class="exbox" style="background:#E3F2FD;margin-bottom:11px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <button class="btn btn-blue" onclick="speakQ(1,'Good morning!')">▶ 1</button>
+          <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#1565C0;">What do you hear? 🤔</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;" id="listen1">
+          <div class="choice-btn" onclick="checkListen(this,1,'a')" data-q="1" data-opt="a" style="border-color:#FFD93D;">
+            <div style="font-size:32px;">🌅</div>
+            <div style="font-size:11px;font-weight:800;">Good morning!</div>
+          </div>
+          <div class="choice-btn" onclick="checkListen(this,1,'b')" data-q="1" data-opt="b" style="border-color:#FF6B9D;">
+            <div style="font-size:32px;">☀️</div>
+            <div style="font-size:11px;font-weight:800;">Good afternoon!</div>
+          </div>
+          <div class="choice-btn" onclick="checkListen(this,1,'c')" data-q="1" data-opt="c" style="border-color:#2ECC71;">
+            <div style="font-size:32px;">🌙</div>
+            <div style="font-size:11px;font-weight:800;">Good night!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="exbox" style="background:#FFF9C4;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <button class="btn btn-yellow" onclick="speakQ(2,'How are you?')">▶ 2</button>
+          <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#E65100;">What do you hear? 🤔</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;" id="listen2">
+          <div class="choice-btn" onclick="checkListen(this,2,'a')" data-q="2" data-opt="a" style="border-color:#E74C3C;">
+            <div style="font-size:32px;">😭</div>
+            <div style="font-size:11px;font-weight:800;">I'm sad!</div>
+          </div>
+          <div class="choice-btn" onclick="checkListen(this,2,'b')" data-q="2" data-opt="b" style="border-color:#9B59B6;">
+            <div style="font-size:32px;">🤔</div>
+            <div style="font-size:11px;font-weight:800;">How are you?</div>
+          </div>
+          <div class="choice-btn" onclick="checkListen(this,2,'c')" data-q="2" data-opt="c" style="border-color:#3498DB;">
+            <div style="font-size:32px;">👋</div>
+            <div style="font-size:11px;font-weight:800;">Goodbye!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="exbox" style="background:#E8F5E9;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <button class="btn btn-green" onclick="speakQ(3,'My name is Sofia')">▶ 3</button>
+          <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#1B5E20;">What do you hear? 🤔</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;" id="listen3">
+          <div class="choice-btn" onclick="checkListen(this,3,'a')" data-q="3" data-opt="a" style="border-color:#FF6B35;">
+            <div style="font-size:32px;">🏷️</div>
+            <div style="font-size:11px;font-weight:800;">My name is Sofia</div>
+          </div>
+          <div class="choice-btn" onclick="checkListen(this,3,'b')" data-q="3" data-opt="b" style="border-color:#FFD93D;">
+            <div style="font-size:32px;">👨</div>
+            <div style="font-size:11px;font-weight:800;">This is my dad</div>
+          </div>
+          <div class="choice-btn" onclick="checkListen(this,3,'c')" data-q="3" data-opt="c" style="border-color:#9B59B6;">
+            <div style="font-size:32px;">😁</div>
+            <div style="font-size:11px;font-weight:800;">I'm fine!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="exbox" style="background:#FCE4EC;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <button class="btn btn-pink" onclick="speakQ(4,'Thank you!')">▶ 4</button>
+          <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#880E4F;">What do you hear? 🤔</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;" id="listen4">
+          <div class="choice-btn" onclick="checkListen(this,4,'a')" data-q="4" data-opt="a" style="border-color:#3498DB;">
+            <div style="font-size:32px;">👋</div>
+            <div style="font-size:11px;font-weight:800;">Hello!</div>
+          </div>
+          <div class="choice-btn" onclick="checkListen(this,4,'b')" data-q="4" data-opt="b" style="border-color:#2ECC71;">
+            <div style="font-size:32px;">😊</div>
+            <div style="font-size:11px;font-weight:800;">And you?</div>
+          </div>
+          <div class="choice-btn" onclick="checkListen(this,4,'c')" data-q="4" data-opt="c" style="border-color:#FF6B9D;">
+            <div style="font-size:32px;">🙏</div>
+            <div style="font-size:11px;font-weight:800;">Thank you!</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LISTEN SCORE -->
+    <div style="background:linear-gradient(135deg,#9B59B6,#3498DB);border-radius:14px;padding:12px;text-align:center;color:white;">
+      <div style="font-family:'Fredoka One',cursive;font-size:14px;margin-bottom:6px;">🏆 My Score!</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:36px;" id="listenScore">0 / 4</div>
+      <div style="font-size:30px;margin-top:5px;" id="listenEmoji">⭐⭐⭐⭐</div>
+    </div>
+
+    <!-- SOUND MATCHING BONUS -->
+    <div class="exbox" style="background:#FBE9E7;margin-top:11px;">
+      <div class="lbl lbl-g" style="margin-bottom:7px;">🎵 Say and Match! Tap the picture that goes with the phrase! 🔊</div>
+      <div style="font-size:11px;font-weight:700;color:#BF360C;margin-bottom:9px;">Tap a phrase to hear it, then tap the matching picture! 🎯</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn btn-orange btn-sm" onclick="selectPhrase(this,'morning')" id="ph_morning">🌅 Good morning</button>
+        <button class="btn btn-sm" style="background:#FF6B9D;color:white;" onclick="selectPhrase(this,'family')" id="ph_family">👨‍👩‍👧‍👦 My family</button>
+        <button class="btn btn-sm" style="background:#9B59B6;color:white;" onclick="selectPhrase(this,'name')" id="ph_name">🏷️ My name is</button>
+        <button class="btn btn-yellow btn-sm" onclick="selectPhrase(this,'fine')" id="ph_fine">😁 I'm fine</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;">
+        <div class="choice-btn" id="pic_fine" onclick="checkPhrase('fine')" style="border-color:#2ECC71;">
+          <div style="font-size:32px;">😁</div><div style="font-size:10px;font-weight:800;">😁</div>
+        </div>
+        <div class="choice-btn" id="pic_morning" onclick="checkPhrase('morning')" style="border-color:#FFD93D;">
+          <div style="font-size:32px;">🌅</div><div style="font-size:10px;font-weight:800;">🌅</div>
+        </div>
+        <div class="choice-btn" id="pic_name" onclick="checkPhrase('name')" style="border-color:#9B59B6;">
+          <div style="font-size:32px;">🏷️</div><div style="font-size:10px;font-weight:800;">🏷️</div>
+        </div>
+        <div class="choice-btn" id="pic_family" onclick="checkPhrase('family')" style="border-color:#FF6B9D;">
+          <div style="font-size:32px;">👨‍👩‍👧‍👦</div><div style="font-size:10px;font-weight:800;">👨‍👩‍👧‍👦</div>
+        </div>
+      </div>
+      <div id="phraseFeedback" class="feedback"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 5 — ROLE PLAY 🎭
+════════════════════════════════════════════ -->
+<div class="page p5" id="p5">
+  <div class="page-header">
+    <span class="header-icon">🎭</span>
+    <div>
+      <div class="header-sub">Everyone 1 · Unit 1</div>
+      <h1>Role Play Time! 🌟</h1>
+    </div>
+    <div class="page-num">5</div>
+  </div>
+  <div class="page-body">
+
+    <div class="lbl lbl-r">🎭 Read the conversation and practice with a friend! 🤝</div>
+
+    <!-- ROLE PLAY SCRIPT -->
+    <div class="exbox" style="background:#FFF9C4;margin-bottom:11px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div style="font-family:'Fredoka One',cursive;font-size:13px;color:#E65100;">🌅 Morning Conversation 1</div>
+        <button class="btn btn-yellow btn-sm" onclick="playRolePlay1()">▶ Play All!</button>
+      </div>
+      <div id="rp1Lines">
+        <div class="rp-card" style="background:#FFD93D20;" data-line="Good morning! How are you?" onclick="speakRPLine(this,'Good morning! How are you?')">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div style="font-size:30px;">🧒</div>
+            <div>
+              <div style="font-size:10px;font-weight:800;color:#888;">Student A 🧒</div>
+              <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#E65100;">Good morning! How are you? 🌅</div>
+            </div>
+          </div>
+        </div>
+        <div class="rp-card" style="background:#3498DB20;" data-line="I am fine, thank you! And you?" onclick="speakRPLine(this,'I am fine, thank you! And you?')">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div style="font-size:30px;">👧</div>
+            <div>
+              <div style="font-size:10px;font-weight:800;color:#888;">Student B 👧</div>
+              <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#1565C0;">I'm fine, thank you! And you? 😊</div>
+            </div>
+          </div>
+        </div>
+        <div class="rp-card" style="background:#FFD93D20;" data-line="I am fine too, thank you!" onclick="speakRPLine(this,'I am fine too, thank you!')">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div style="font-size:30px;">🧒</div>
+            <div>
+              <div style="font-size:10px;font-weight:800;color:#888;">Student A 🧒</div>
+              <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#E65100;">I'm fine too, thank you! 🎉</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exbox" style="background:#E3F2FD;margin-bottom:11px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div style="font-family:'Fredoka One',cursive;font-size:13px;color:#1565C0;">☀️ Afternoon Conversation 2</div>
+        <button class="btn btn-blue btn-sm" onclick="playRolePlay2()">▶ Play All!</button>
+      </div>
+      <div id="rp2Lines">
+        <div class="rp-card" style="background:#2ECC7120;" data-line="Good afternoon! What is your name?" onclick="speakRPLine(this,'Good afternoon! What is your name?')">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div style="font-size:30px;">👦</div>
+            <div>
+              <div style="font-size:10px;font-weight:800;color:#888;">Student A 👦</div>
+              <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#1B5E20;">Good afternoon! What's your name? ☀️</div>
+            </div>
+          </div>
+        </div>
+        <div class="rp-card" style="background:#FF6B9D20;" data-line="My name is Sofia. And you?" onclick="speakRPLine(this,'My name is Sofia. And you?')">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div style="font-size:30px;">👩</div>
+            <div>
+              <div style="font-size:10px;font-weight:800;color:#888;">Student B 👩</div>
+              <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#880E4F;">My name is Sofia. And you? 🌸</div>
+            </div>
+          </div>
+        </div>
+        <div class="rp-card" style="background:#2ECC7120;" data-line="My name is Leo. Nice to meet you!" onclick="speakRPLine(this,'My name is Leo. Nice to meet you!')">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div style="font-size:30px;">👦</div>
+            <div>
+              <div style="font-size:10px;font-weight:800;color:#888;">Student A 👦</div>
+              <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#1B5E20;">My name is Leo. Nice to meet you! 🤝</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUILD YOUR OWN CONVO -->
+    <div class="exbox" style="background:#F3E5F5;margin-bottom:11px;">
+      <div class="lbl lbl-v" style="margin-bottom:8px;">✨ Build Your Own Conversation! 🎉</div>
+      <div style="font-size:11px;font-weight:700;color:#7B1FA2;margin-bottom:9px;">Tap phrases to build YOUR conversation! 🗣️</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <button class="btn btn-sm" style="background:#FFD93D;color:#333;" onclick="addConvoLine('🌅 Good morning!')">🌅 Good morning!</button>
+        <button class="btn btn-sm btn-blue" onclick="addConvoLine('😊 How are you?')">😊 How are you?</button>
+        <button class="btn btn-sm btn-green" onclick="addConvoLine('😁 I am fine!')">😁 I'm fine!</button>
+        <button class="btn btn-sm btn-purple" onclick="addConvoLine('🙏 Thank you!')">🙏 Thank you!</button>
+        <button class="btn btn-sm btn-pink" onclick="addConvoLine('🤗 And you?')">🤗 And you?</button>
+        <button class="btn btn-sm btn-orange" onclick="addConvoLine('🏷️ My name is...')">🏷️ My name is...</button>
+        <button class="btn btn-sm btn-yellow" onclick="addConvoLine('👋 Goodbye!')">👋 Goodbye!</button>
+      </div>
+      <div style="background:white;border-radius:12px;padding:10px;min-height:80px;border:3px solid #9B59B6;" id="myConvo">
+        <span style="color:#ccc;font-size:12px;font-weight:700;">Your conversation will appear here! 👆 Tap phrases above!</span>
+      </div>
+      <div style="display:flex;gap:7px;margin-top:8px;flex-wrap:wrap;">
+        <button class="btn btn-purple btn-sm" onclick="speakMyConvo()">🔊 Say it all!</button>
+        <button class="btn btn-sm" style="background:#ddd;color:#555;" onclick="clearMyConvo()">🧹 Clear</button>
+      </div>
+    </div>
+
+    <!-- PRACTICE SCORE -->
+    <div class="exbox" style="background:linear-gradient(135deg,#FFD93D,#FF6B35);">
+      <div style="text-align:center;">
+        <div style="font-family:'Fredoka One',cursive;font-size:16px;color:white;margin-bottom:8px;">⭐ How well did you practice?</div>
+        <div style="display:flex;justify-content:center;gap:5px;" id="practiceStars">
+          <span class="star" onclick="ratePractice(1)">⭐</span>
+          <span class="star" onclick="ratePractice(2)">⭐</span>
+          <span class="star" onclick="ratePractice(3)">⭐</span>
+          <span class="star" onclick="ratePractice(4)">⭐</span>
+          <span class="star" onclick="ratePractice(5)">⭐</span>
+        </div>
+        <div id="practiceMsg" style="font-family:'Fredoka One',cursive;font-size:14px;color:white;margin-top:7px;min-height:22px;"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 6 — MY STAR WORK ⭐
+════════════════════════════════════════════ -->
+<div class="page p6" id="p6">
+  <div class="page-header">
+    <span class="header-icon">⭐</span>
+    <div>
+      <div class="header-sub">Everyone 1 · Unit 1</div>
+      <h1>My Star Work! 🏆</h1>
+    </div>
+    <div class="page-num">6</div>
+  </div>
+  <div class="page-body">
+
+    <div class="lbl lbl-l">🌟 Show what you know! 📝</div>
+
+    <!-- VOCABULARY RECAP GAME: POP THE BUBBLES -->
+    <div class="exbox" style="background:#FFF9C4;margin-bottom:11px;">
+      <div class="lbl lbl-t" style="margin-bottom:8px;">🎈 Pop the correct bubble! 🎉</div>
+      <div style="font-size:11px;font-weight:700;color:#E65100;margin-bottom:9px;" id="popQuestion">Loading...</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:9px;" id="popGrid"></div>
+      <div id="popFeedback" class="feedback"></div>
+      <div style="margin-top:8px;display:flex;gap:7px;">
+        <button class="btn btn-yellow btn-sm" onclick="nextPopQ()">Next ➡️</button>
+        <div style="font-family:'Fredoka One',cursive;font-size:14px;padding:5px 12px;background:white;border-radius:20px;">Score: <span id="popScore">0</span> 🏆</div>
+      </div>
+    </div>
+
+    <!-- WORD ORDER GAME -->
+    <div class="exbox" style="background:#E3F2FD;margin-bottom:11px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div class="lbl lbl-s" style="margin:0;">🔀 Make the sentence! Put the words in order! ✨</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-green btn-sm" onclick="checkWordOrder()">✔ Check!</button>
+          <button class="btn btn-sm" style="background:#ddd;color:#555;" onclick="resetWordOrder()">🔀 Shuffle</button>
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:800;color:#1565C0;margin-bottom:8px;">1. Make this sentence: <span style="color:#E74C3C;">"Good morning, how are you?"</span></div>
+      <div id="wordOrderBank" style="display:flex;flex-wrap:wrap;gap:7px;background:white;border-radius:12px;padding:8px;border:3px dashed #3498DB;margin-bottom:9px;min-height:44px;"></div>
+      <div style="font-size:11px;font-weight:700;color:#888;margin-bottom:5px;">👇 Drop it here:</div>
+      <div id="wordOrderZone" style="display:flex;flex-wrap:wrap;gap:7px;background:#E3F2FD;border-radius:12px;padding:8px;border:3px dashed #2ECC71;min-height:44px;"></div>
+      <div id="wordOrderFeedback" class="feedback"></div>
+    </div>
+
+    <!-- MISSING WORD -->
+    <div class="exbox" style="background:#E8F5E9;margin-bottom:11px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div class="lbl lbl-v" style="margin:0;">🎯 Missing Word! Choose and tap! 👆</div>
+        <button class="btn btn-green btn-sm" onclick="resetMissing()">↺ Reset</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <!-- Q1 -->
+        <div>
+          <div style="font-size:13px;font-weight:800;margin-bottom:6px;">🌅 Good ___, how are you?</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="miss1">
+            <button class="choice-btn" style="border-color:#FFD93D;" onclick="checkMiss(this,1,'wrong')">afternoon ☀️</button>
+            <button class="choice-btn" style="border-color:#2ECC71;" onclick="checkMiss(this,1,'correct')">morning 🌅</button>
+            <button class="choice-btn" style="border-color:#9B59B6;" onclick="checkMiss(this,1,'wrong')">night 🌙</button>
+          </div>
+        </div>
+        <!-- Q2 -->
+        <div>
+          <div style="font-size:13px;font-weight:800;margin-bottom:6px;">😊 I'm ___, thank you!</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="miss2">
+            <button class="choice-btn" style="border-color:#E74C3C;" onclick="checkMiss(this,2,'wrong')">bad 😢</button>
+            <button class="choice-btn" style="border-color:#3498DB;" onclick="checkMiss(this,2,'wrong')">hungry 🍕</button>
+            <button class="choice-btn" style="border-color:#2ECC71;" onclick="checkMiss(this,2,'correct')">fine 😁</button>
+          </div>
+        </div>
+        <!-- Q3 -->
+        <div>
+          <div style="font-size:13px;font-weight:800;margin-bottom:6px;">🏷️ What's your ___?</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="miss3">
+            <button class="choice-btn" style="border-color:#9B59B6;" onclick="checkMiss(this,3,'correct')">name 🏷️</button>
+            <button class="choice-btn" style="border-color:#FF6B35;" onclick="checkMiss(this,3,'wrong')">school 🏫</button>
+            <button class="choice-btn" style="border-color:#FFD93D;" onclick="checkMiss(this,3,'wrong')">dog 🐕</button>
+          </div>
+        </div>
+      </div>
+      <div id="missingFeedback" class="feedback"></div>
+    </div>
+
+    <!-- FINAL STAR RATING -->
+    <div style="background:linear-gradient(135deg,#9B59B6,#3498DB,#2ECC71);border-radius:18px;padding:16px;text-align:center;color:white;">
+      <div style="font-size:40px;margin-bottom:8px;" id="finalBadge">🏆</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:18px;margin-bottom:5px;">How did I do today?</div>
+      <div style="display:flex;justify-content:center;gap:6px;margin-bottom:8px;" id="finalStars">
+        <span class="star" onclick="rateFinal(1)">⭐</span>
+        <span class="star" onclick="rateFinal(2)">⭐</span>
+        <span class="star" onclick="rateFinal(3)">⭐</span>
+        <span class="star" onclick="rateFinal(4)">⭐</span>
+        <span class="star" onclick="rateFinal(5)">⭐</span>
+      </div>
+      <div id="finalMsg" style="font-family:'Fredoka One',cursive;font-size:16px;min-height:24px;"></div>
+      <button class="btn btn-yellow" style="margin-top:10px;" onclick="launchConfetti()">🎉 Celebrate!</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONFETTI CONTAINER -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- CELEBRATE MODAL -->
+<div class="celebrate" id="celebrateOverlay" onclick="closeCelebrate()">
+  <div class="celebrate-box">
+    <span class="celebrate-emoji" id="celebrateEmoji">🌟</span>
+    <div style="font-family:'Fredoka One',cursive;font-size:28px;color:#FF6B35;margin:10px 0;" id="celebrateTitle">Amazing!</div>
+    <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#9B59B6;" id="celebrateMsg">You're a superstar! ⭐</div>
+    <div style="margin-top:15px;font-size:12px;color:#aaa;">Tap anywhere to close</div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// SPEECH
+// ═══════════════════════════════════════════
+function speak(text, rate=0.85, pitch=1.1) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=rate; u.pitch=pitch;
+  speechSynthesis.speak(u);
+}
+function speakLine(t){ speak(t,0.8,1.1); }
+function stopSpeech(){ speechSynthesis.cancel(); }
+function speakRPLine(el, text){
+  speak(text,0.8,1.1);
+  el.classList.add('played');
+  el.style.borderColor='#2ECC71';
+  setTimeout(()=>{ el.style.borderColor='transparent'; el.classList.remove('played'); },1200);
+}
+function speakAndBounce(el, text){
+  speak(text,0.85,1.1);
+  const sp = el.querySelector('.speaking');
+  if(sp){ sp.style.display='block'; setTimeout(()=>sp.style.display='none',1200); }
+  el.style.transform='scale(1.12)';
+  setTimeout(()=>el.style.transform='',300);
+}
+function playConvo1(){
+  const lines=['Good morning! How are you?','I am fine, thank you! And you?','I am fine too, thank you!'];
+  lines.forEach((l,i)=>setTimeout(()=>speak(l,0.8,1.1),i*2200));
+}
+function playConvo2(){
+  const lines=['Good afternoon! What is your name?','My name is Sofia. And you?','My name is Leo. Nice to meet you!'];
+  lines.forEach((l,i)=>setTimeout(()=>speak(l,0.8,1.1),i*2200));
+}
+function speakQ(q, text){
+  speak(text, 0.75, 1.0);
+}
+
+// ═══════════════════════════════════════════
+// TRACE CANVASES
+// ═══════════════════════════════════════════
+let traceColor='#9B59B6';
+let familyDrawColor='#9B59B6';
+const traceCanvases=['traceHi','traceHello','traceMorning','traceFine'];
+const familyCanvases=['drawDad','drawMom','drawBrother','drawSister'];
+let drawing=false, currentCanvas=null, lastX=0, lastY=0;
+
+function setupCanvas(id){
+  const canvas=document.getElementById(id);
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  ctx.lineWidth=3; ctx.lineCap='round'; ctx.strokeStyle=traceColor;
+  canvas.addEventListener('mousedown',e=>startDraw(e,canvas));
+  canvas.addEventListener('mousemove',e=>draw(e,canvas));
+  canvas.addEventListener('mouseup',()=>stopDraw());
+  canvas.addEventListener('mouseleave',()=>stopDraw());
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();startDraw(e.touches[0],canvas);},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();draw(e.touches[0],canvas);},{passive:false});
+  canvas.addEventListener('touchend',()=>stopDraw());
+}
+function getPos(e, canvas){
+  const rect=canvas.getBoundingClientRect();
+  const scaleX=canvas.width/rect.width, scaleY=canvas.height/rect.height;
+  return {x:(e.clientX-rect.left)*scaleX, y:(e.clientY-rect.top)*scaleY};
+}
+function startDraw(e,canvas){
+  drawing=true; currentCanvas=canvas;
+  const p=getPos(e,canvas); lastX=p.x; lastY=p.y;
+}
+function draw(e,canvas){
+  if(!drawing||currentCanvas!==canvas)return;
+  const ctx=canvas.getContext('2d');
+  const p=getPos(e,canvas);
+  const isFamily=familyCanvases.includes(canvas.id);
+  ctx.strokeStyle=isFamily?familyDrawColor:traceColor;
+  ctx.lineWidth=3; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke();
+  lastX=p.x; lastY=p.y;
+}
+function stopDraw(){ drawing=false; currentCanvas=null; }
+function setTraceColor(c,el){
+  traceColor=c;
+  document.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active-color'));
+  el.classList.add('active-color');
+}
+function setDrawColor(c,el,type){
+  if(type==='family') familyDrawColor=c;
+  else traceColor=c;
+  el.parentNode.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active-color'));
+  el.classList.add('active-color');
+}
+function clearAllTrace(){
+  traceCanvases.forEach(id=>{ const c=document.getElementById(id); if(c){ const ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height); }});
+}
+function clearFamilyDraw(){
+  familyCanvases.forEach(id=>{ const c=document.getElementById(id); if(c){ const ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height); }});
+}
+
+// ═══════════════════════════════════════════
+// SENTENCE BUILDER (Page 2)
+// ═══════════════════════════════════════════
+let sentWords=[];
+function addWord(w){
+  sentWords.push(w);
+  updateSentDisplay();
+  speak(w,0.9,1.1);
+}
+function updateSentDisplay(){
+  const el=document.getElementById('sentDisplay');
+  if(sentWords.length===0){
+    el.innerHTML='<span style="color:#ccc;font-size:14px;">Tap words above to build a sentence! 👆</span>';
+  } else {
+    el.innerHTML=sentWords.map(w=>`<span style="background:#FFD93D;padding:3px 10px;border-radius:20px;font-family:Fredoka One,cursive;font-size:15px;">${w}</span>`).join(' ');
+  }
+}
+function speakSentence(){
+  if(sentWords.length>0) speak(sentWords.join(' '),0.8,1.1);
+}
+function clearSentence(){ sentWords=[]; updateSentDisplay(); }
+
+// ═══════════════════════════════════════════
+// FAMILY REVEAL (Page 2)
+// ═══════════════════════════════════════════
+function revealFamily(el){
+  const phrase=el.dataset.phrase;
+  speak(phrase,0.8,1.2);
+  el.classList.add('revealed');
+  el.querySelector('.family-phrase').textContent=phrase;
+  el.style.borderColor='#2ECC71';
+  showCelebrate('🎉','Great!',phrase+' 🌟');
+}
+
+// ═══════════════════════════════════════════
+// FAMILY MATCH (Page 2) — Click to match
+// ═══════════════════════════════════════════
+let selectedFamPic=null;
+const famPicMap={dad:'👨',mom:'👩',brother:'👦',sister:'👧'};
+
+function selectFamPic(id){
+  selectedFamPic=id;
+  speak(famPicMap[id],0.9,1.1);
+  // Visual: highlight selected emoji container
+  document.querySelectorAll('#p2 .family-emoji').forEach(e=>e.style.filter='');
+}
+function matchFam(id){
+  if(!selectedFamPic){ alert('Tap an emoji on the left first! 👈'); return; }
+  const btn=document.getElementById('fm_'+id);
+  if(selectedFamPic===id){
+    btn.classList.add('correct-c');
+    speak('Correct! '+document.getElementById('fm_'+id).textContent,0.8,1.1);
+    selectedFamPic=null;
+    const fb=document.getElementById('famMatchFeedback');
+    const corrects=document.querySelectorAll('.correct-c').length;
+    fb.textContent=corrects===4?'🏆 Perfect! You matched them all!':'✅ Correct! Keep going!';
+    fb.style.color=corrects===4?'#1B5E20':'#2ECC71';
+    if(corrects===4) launchConfetti();
+  } else {
+    btn.classList.add('wrong-c');
+    speak('Try again!',0.9,1.1);
+    setTimeout(()=>btn.classList.remove('wrong-c'),800);
+  }
+}
+function checkFamilyMatch(){
+  const corrects=document.querySelectorAll('#p2 .correct-c').length;
+  const fb=document.getElementById('famMatchFeedback');
+  if(corrects===4){ fb.textContent='🏆 All correct! Amazing!'; fb.style.color='#1B5E20'; launchConfetti(); }
+  else { fb.textContent=`${corrects}/4 matched! Keep trying! 💪`; fb.style.color='#E65100'; }
+}
+function resetFamilyMatch(){
+  ['fm_dad','fm_mom','fm_brother','fm_sister'].forEach(id=>{ const b=document.getElementById(id); if(b){ b.classList.remove('correct-c','wrong-c'); }});
+  document.getElementById('famMatchFeedback').textContent='';
+  selectedFamPic=null;
+}
+
+// ═══════════════════════════════════════════
+// GRAMMAR FILL BLANKS (Page 3)
+// ═══════════════════════════════════════════
+function copyWb(word){
+  speak(word,0.9,1.1);
+  // Copy word to focused input or just speak it
+  const focused=document.querySelector('.blank-input:focus');
+  if(focused) focused.value=word;
+}
+function checkFillGrammar(){
+  const answers={gr1:'morning',gr2:'fine',gr3:'name',gr4:'thank',gr5:'you'};
+  let score=0;
+  Object.entries(answers).forEach(([id,correct])=>{
+    const el=document.getElementById(id);
+    const val=el.value.trim().toLowerCase();
+    el.classList.remove('correct','wrong');
+    if(val===correct){ el.classList.add('correct'); score++; }
+    else if(val){ el.classList.add('wrong'); }
+  });
+  const fb=document.getElementById('grammarFeedback');
+  if(score===5){ fb.textContent='🏆 Perfect! You got them all!'; fb.style.color='#1B5E20'; speak('Perfect!',0.9,1.2); launchConfetti(); }
+  else { fb.textContent=`${score}/5 correct! 💪 Keep trying!`; fb.style.color='#E65100'; }
+}
+function resetFillGrammar(){
+  ['gr1','gr2','gr3','gr4','gr5'].forEach(id=>{ const el=document.getElementById(id); el.value=''; el.classList.remove('correct','wrong'); });
+  document.getElementById('grammarFeedback').textContent='';
+}
+
+// ═══════════════════════════════════════════
+// Q&A MATCH (Page 3) — click to match
+// ═══════════════════════════════════════════
+let selectedQ=null, selectedA=null;
+const qaAnswers={1:'1',2:'2',3:'3',4:'4'};
+const qaMatched=new Set();
+
+function selectQ(el){
+  if(qaMatched.has(el.dataset.id)) return;
+  document.querySelectorAll('#qaLeft .choice-btn').forEach(b=>b.classList.remove('selected-c'));
+  el.classList.add('selected-c');
+  selectedQ=el.dataset.id;
+  speak(el.textContent.replace(/[🌅☀️🏷️🤗]/g,'').trim(),0.8,1.1);
+  tryMatch();
+}
+function selectA(el){
+  if(qaMatched.has('a'+el.dataset.ans)) return;
+  document.querySelectorAll('#qaRight .choice-btn').forEach(b=>b.classList.remove('selected-c'));
+  el.classList.add('selected-c');
+  selectedA=el.dataset.ans;
+  speak(el.textContent.replace(/[🏷️😁😊☀️]/g,'').trim(),0.8,1.1);
+  tryMatch();
+}
+function tryMatch(){
+  if(!selectedQ||!selectedA) return;
+  if(selectedQ===selectedA){
+    // correct
+    document.getElementById('q'+selectedQ).classList.add('correct-c');
+    document.getElementById('a'+selectedA).classList.add('correct-c');
+    qaMatched.add(selectedQ); qaMatched.add('a'+selectedA);
+    speak('Correct!',0.9,1.2);
+    if(qaMatched.size===8){ document.getElementById('qaFeedback').textContent='🏆 All matched! Wonderful!'; document.getElementById('qaFeedback').style.color='#1B5E20'; launchConfetti(); }
+  } else {
+    document.getElementById('q'+selectedQ).classList.add('wrong-c');
+    document.getElementById('a'+selectedA).classList.add('wrong-c');
+    speak('Try again!',0.9,1.1);
+    setTimeout(()=>{
+      document.getElementById('q'+selectedQ).classList.remove('wrong-c','selected-c');
+      document.getElementById('a'+selectedA).classList.remove('wrong-c','selected-c');
+    },700);
+  }
+  selectedQ=null; selectedA=null;
+}
+function checkQA(){
+  const corrects=document.querySelectorAll('#p3 .correct-c').length/2;
+  const fb=document.getElementById('qaFeedback');
+  if(corrects===4){ fb.textContent='🏆 Perfect! All matched!'; fb.style.color='#1B5E20'; launchConfetti(); }
+  else { fb.textContent=`${corrects}/4 matched! Keep going! 💪`; fb.style.color='#E65100'; }
+}
+function resetQA(){
+  ['q1','q2','q3','q4','a1','a2','a3','a4'].forEach(id=>{ const el=document.getElementById(id); if(el){ el.classList.remove('correct-c','wrong-c','selected-c'); }});
+  qaMatched.clear(); selectedQ=null; selectedA=null;
+  document.getElementById('qaFeedback').textContent='';
+}
+
+// ═══════════════════════════════════════════
+// ABOUT ME (Page 3)
+// ═══════════════════════════════════════════
+function speakAboutMe(){
+  const name=document.getElementById('myName').value.trim()||'my name';
+  const age=document.getElementById('myAge').value.trim()||'five';
+  const text=`My name is ${name}. I am ${age} years old!`;
+  speak(text,0.8,1.1);
+  document.getElementById('aboutFeedback').textContent='🔊 '+text;
+}
+
+// ═══════════════════════════════════════════
+// LISTEN & CHOOSE (Page 4)
+// ═══════════════════════════════════════════
+const listenAnswers={1:'a',2:'b',3:'a',4:'c'};
+let listenScores={1:false,2:false,3:false,4:false};
+
+function checkListen(el,q,opt){
+  const container=document.getElementById('listen'+q);
+  container.querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('selected-c','correct-c','wrong-c'));
+  if(opt===listenAnswers[q]){
+    el.classList.add('correct-c');
+    listenScores[q]=true;
+    speak('Correct! Well done!',0.9,1.2);
+    showCelebrate('🎉','Correct!','Well done! ⭐');
+  } else {
+    el.classList.add('wrong-c');
+    speak('Try again!',0.9,1.1);
+  }
+  updateListenScore();
+}
+function updateListenScore(){
+  const s=Object.values(listenScores).filter(Boolean).length;
+  document.getElementById('listenScore').textContent=`${s} / 4`;
+  const emojis=['⭐⭐⭐⭐','🌟⭐⭐⭐','🌟🌟⭐⭐','🌟🌟🌟⭐','🌟🌟🌟🌟'];
+  document.getElementById('listenEmoji').textContent=emojis[s]||'⭐⭐⭐⭐';
+  if(s===4) launchConfetti();
+}
+
+// ═══════════════════════════════════════════
+// PHRASE MATCH (Page 4)
+// ═══════════════════════════════════════════
+let selectedPhrase=null;
+const phraseTexts={morning:'Good morning!', family:'This is my family!', name:'My name is...', fine:"I'm fine!"};
+
+function selectPhrase(el,id){
+  document.querySelectorAll('[id^="ph_"]').forEach(b=>b.style.outline='');
+  el.style.outline='3px solid #333';
+  selectedPhrase=id;
+  speak(phraseTexts[id],0.85,1.1);
+}
+function checkPhrase(id){
+  if(!selectedPhrase){ document.getElementById('phraseFeedback').textContent='👆 First tap a phrase button above!'; return; }
+  const pic=document.getElementById('pic_'+id);
+  pic.classList.remove('correct-c','wrong-c');
+  if(selectedPhrase===id){
+    pic.classList.add('correct-c');
+    speak('Correct!',0.9,1.2);
+    document.getElementById('phraseFeedback').textContent='✅ Correct! Great job! 🌟';
+    document.getElementById('phraseFeedback').style.color='#1B5E20';
+    selectedPhrase=null;
+    document.querySelectorAll('[id^="ph_"]').forEach(b=>b.style.outline='');
+  } else {
+    pic.classList.add('wrong-c');
+    speak('Try again!',0.9,1.1);
+    document.getElementById('phraseFeedback').textContent='❌ Try again! 💪';
+    document.getElementById('phraseFeedback').style.color='#E74C3C';
+    setTimeout(()=>pic.classList.remove('wrong-c'),700);
+  }
+}
+
+// ═══════════════════════════════════════════
+// ROLE PLAY (Page 5)
+// ═══════════════════════════════════════════
+function playRolePlay1(){
+  const lines=['Good morning! How are you?','I am fine, thank you! And you?','I am fine too, thank you!'];
+  lines.forEach((l,i)=>setTimeout(()=>speak(l,0.8,1.1),i*2500));
+}
+function playRolePlay2(){
+  const lines=['Good afternoon! What is your name?','My name is Sofia. And you?','My name is Leo. Nice to meet you!'];
+  lines.forEach((l,i)=>setTimeout(()=>speak(l,0.8,1.1),i*2500));
+}
+let myConvoLines=[];
+function addConvoLine(text){
+  myConvoLines.push(text);
+  const el=document.getElementById('myConvo');
+  el.innerHTML=myConvoLines.map((l,i)=>`<div style="margin-bottom:4px;"><span style="background:${['#FFD93D','#3498DB','#2ECC71','#FF6B9D','#9B59B6','#FF6B35'][i%6]};color:white;padding:3px 10px;border-radius:20px;font-family:'Fredoka One',cursive;font-size:13px;">${l}</span></div>`).join('');
+  speak(text.replace(/[🌅😊😁🙏🤗🏷️👋]/g,'').trim(),0.85,1.1);
+}
+function speakMyConvo(){
+  const allText=myConvoLines.map(l=>l.replace(/[🌅😊😁🙏🤗🏷️👋]/g,'').trim()).join('. ');
+  speak(allText,0.8,1.0);
+}
+function clearMyConvo(){
+  myConvoLines=[];
+  document.getElementById('myConvo').innerHTML='<span style="color:#ccc;font-size:12px;font-weight:700;">Your conversation will appear here! 👆 Tap phrases above!</span>';
+}
+function ratePractice(n){
+  const msgs=['','Keep trying! 💪','Good job! 👍','Well done! 👏','Excellent! 🌟','Perfect! 🏆'];
+  document.querySelectorAll('#practiceStars .star').forEach((s,i)=>s.textContent=i<n?'🌟':'⭐');
+  document.getElementById('practiceMsg').textContent=msgs[n];
+  speak(msgs[n].replace(/[💪👍👏🌟🏆]/g,''),0.9,1.2);
+  if(n===5) launchConfetti();
+}
+
+// ═══════════════════════════════════════════
+// POP THE BUBBLES (Page 6)
+// ═══════════════════════════════════════════
+const popQuestions=[
+  {q:'🌅 Which picture shows "Good morning"?', opts:[{e:'🌅',t:'Morning',c:true},{e:'🌙',t:'Night',c:false},{e:'☀️',t:'Afternoon',c:false},{e:'🌈',t:'Rainbow',c:false}]},
+  {q:'🤔 How do you say "¿Cómo estás?"?', opts:[{e:'😁',t:"I'm fine!",c:false},{e:'🤷',t:'How are you?',c:true},{e:'👋',t:'Goodbye!',c:false},{e:'🏷️',t:'My name is',c:false}]},
+  {q:'👨 "This is my ___" (pointing to dad)', opts:[{e:'👨',t:'dad',c:true},{e:'👩',t:'mom',c:false},{e:'👦',t:'brother',c:false},{e:'👧',t:'sister',c:false}]},
+  {q:'🙏 What comes after "Thank ___"?', opts:[{e:'🌅',t:'morning',c:false},{e:'😊',t:'you',c:true},{e:'👋',t:'bye',c:false},{e:'😁',t:'fine',c:false}]},
+  {q:'🏷️ What does this emoji mean? 🏷️', opts:[{e:'😁',t:"I'm fine",c:false},{e:'☀️',t:'Afternoon',c:false},{e:'🏷️',t:'My name',c:true},{e:'🤗',t:'And you?',c:false}]},
+];
+let popIdx=0, popScoreVal=0;
+function loadPopQ(){
+  const q=popQuestions[popIdx%popQuestions.length];
+  document.getElementById('popQuestion').textContent=q.q;
+  const grid=document.getElementById('popGrid');
+  const shuffled=[...q.opts].sort(()=>Math.random()-.5);
+  grid.innerHTML=shuffled.map(o=>`<div class="choice-btn" onclick="answerPop(this,${o.c})" style="border-color:#9B59B6;"><div style="font-size:36px;">${o.e}</div><div style="font-size:12px;font-weight:800;">${o.t}</div></div>`).join('');
+}
+function answerPop(el, correct){
+  if(correct){
+    el.classList.add('correct-c'); popScoreVal++;
+    document.getElementById('popScore').textContent=popScoreVal;
+    speak('Correct! 🌟',0.9,1.2);
+    showCelebrate('🌟','Correct!','Excellent! Keep going! 🎉');
+  } else {
+    el.classList.add('wrong-c');
+    speak('Try again!',0.9,1.1);
+  }
+}
+function nextPopQ(){
+  popIdx=(popIdx+1)%popQuestions.length;
+  loadPopQ();
+  document.getElementById('popFeedback').textContent='';
+}
+
+// ═══════════════════════════════════════════
+// WORD ORDER (Page 6)
+// ═══════════════════════════════════════════
+const correctOrder=['Good','morning,','how','are','you?'];
+let orderBank=[...correctOrder].sort(()=>Math.random()-.5);
+let orderZone=[];
+
+function renderWordOrder(){
+  const bank=document.getElementById('wordOrderBank');
+  const zone=document.getElementById('wordOrderZone');
+  bank.innerHTML=orderBank.map(w=>`<button class="btn btn-sm btn-blue" onclick="moveToZone('${w}')" style="cursor:pointer;">${w}</button>`).join('');
+  zone.innerHTML=orderZone.length===0
+    ? '<span style="color:#ccc;font-size:12px;font-weight:700;">Tap words to add them here 👆</span>'
+    : orderZone.map(w=>`<button class="btn btn-sm" style="background:#2ECC71;color:white;cursor:pointer;" onclick="moveToBank('${w}')">${w}</button>`).join('');
+}
+function moveToZone(w){
+  const i=orderBank.indexOf(w); if(i<0)return;
+  orderBank.splice(i,1); orderZone.push(w);
+  speak(w,0.9,1.1);
+  renderWordOrder();
+}
+function moveToBank(w){
+  const i=orderZone.indexOf(w); if(i<0)return;
+  orderZone.splice(i,1); orderBank.push(w);
+  renderWordOrder();
+}
+function checkWordOrder(){
+  const fb=document.getElementById('wordOrderFeedback');
+  if(JSON.stringify(orderZone)===JSON.stringify(correctOrder)){
+    fb.textContent='🏆 Perfect sentence! Great job!'; fb.style.color='#1B5E20';
+    speak('Perfect! Good morning, how are you?',0.8,1.1);
+    launchConfetti();
+  } else if(orderZone.length===5){
+    fb.textContent='❌ Not quite! Check the order. 💪'; fb.style.color='#E74C3C';
+    speak('Try again!',0.9,1.1);
+  } else {
+    fb.textContent='⏳ Add all the words first! 👆'; fb.style.color='#FF6B35';
+  }
+}
+function resetWordOrder(){
+  orderBank=[...correctOrder].sort(()=>Math.random()-.5); orderZone=[];
+  renderWordOrder();
+  document.getElementById('wordOrderFeedback').textContent='';
+}
+
+// ═══════════════════════════════════════════
+// MISSING WORD (Page 6)
+// ═══════════════════════════════════════════
+let missCorrect=new Set();
+function checkMiss(el, q, type){
+  const container=document.getElementById('miss'+q);
+  container.querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('correct-c','wrong-c'));
+  el.classList.add(type==='correct'?'correct-c':'wrong-c');
+  if(type==='correct'){
+    speak('Correct!',0.9,1.2); missCorrect.add(q);
+    if(missCorrect.size===3){
+      document.getElementById('missingFeedback').textContent='🏆 All correct! You\'re amazing!';
+      document.getElementById('missingFeedback').style.color='#1B5E20';
+      launchConfetti();
+    } else {
+      document.getElementById('missingFeedback').textContent='✅ Correct! Next one!';
+      document.getElementById('missingFeedback').style.color='#2ECC71';
+    }
+  } else {
+    speak('Try again!',0.9,1.1);
+    document.getElementById('missingFeedback').textContent='❌ Try again! 💪';
+    document.getElementById('missingFeedback').style.color='#E74C3C';
+    setTimeout(()=>el.classList.remove('wrong-c'),700);
+  }
+}
+function resetMissing(){
+  ['miss1','miss2','miss3'].forEach(id=>{ document.getElementById(id).querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('correct-c','wrong-c'));});
+  missCorrect.clear();
+  document.getElementById('missingFeedback').textContent='';
+}
+
+// ═══════════════════════════════════════════
+// FINAL STARS (Page 6)
+// ═══════════════════════════════════════════
+function rateFinal(n){
+  const msgs=['','Keep trying! You can do it! 💪','Good job! 👍','Well done! 👏','Excellent work! 🌟','You\'re a SUPERSTAR! 🏆'];
+  const badges=['','🎖️','🥉','🥈','🥇','🏆'];
+  document.querySelectorAll('#finalStars .star').forEach((s,i)=>s.textContent=i<n?'🌟':'⭐');
+  document.getElementById('finalMsg').textContent=msgs[n];
+  document.getElementById('finalBadge').textContent=badges[n];
+  speak(msgs[n].replace(/[💪👍👏🌟🏆🎖🥉🥈🥇]/g,''),0.9,1.2);
+  if(n>=4) launchConfetti();
+  if(n===5) showCelebrate('🏆','SUPERSTAR!','You did amazing today! 🌟');
+}
+
+// ═══════════════════════════════════════════
+// CONFETTI
+// ═══════════════════════════════════════════
+function launchConfetti(){
+  const container=document.getElementById('confettiContainer');
+  const colors=['#FFD93D','#FF6B35','#FF6B9D','#3498DB','#2ECC71','#9B59B6','#E74C3C'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');
+    c.className='conf';
+    c.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;animation-duration:${1+Math.random()*2}s;animation-delay:${Math.random()*.5}s;border-radius:${Math.random()>0.5?'50%':'2px'};`;
+    container.appendChild(c);
+    setTimeout(()=>c.remove(),(3500));
+  }
+}
+
+// ═══════════════════════════════════════════
+// CELEBRATE OVERLAY
+// ═══════════════════════════════════════════
+function showCelebrate(emoji,title,msg){
+  document.getElementById('celebrateEmoji').textContent=emoji;
+  document.getElementById('celebrateTitle').textContent=title;
+  document.getElementById('celebrateMsg').textContent=msg;
+  document.getElementById('celebrateOverlay').classList.add('show');
+  setTimeout(()=>closeCelebrate(),2500);
+}
+function closeCelebrate(){
+  document.getElementById('celebrateOverlay').classList.remove('show');
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+window.addEventListener('load',()=>{
+  [...traceCanvases,...familyCanvases].forEach(setupCanvas);
+  renderWordOrder();
+  loadPopQ();
+
+  // Smooth nav scroll
+  document.querySelectorAll('.nav-bar a').forEach(a=>{
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t) t.scrollIntoView({behavior:'smooth'});
+    });
+  });
+});
+</script>
+</body>
+</html>
